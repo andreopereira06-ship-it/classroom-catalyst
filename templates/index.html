@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Classroom Catalyst</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans">
+    <div class="container mx-auto p-4 md:p-8 max-w-2xl">
+
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900">The Classroom Catalyst 🧑‍🏫</h1>
+            <p class="text-lg text-slate-600 mt-2">Generate a dynamic engagement module for any lecture.</p>
+        </header>
+
+        <main id="main-form" class="bg-white p-8 rounded-lg shadow-md">
+            <form id="catalyst-form">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="grade-age-group" class="block text-sm font-medium text-gray-700 mb-1">Grade/Age Group</label>
+                        <select id="grade-age-group" name="gradeAgeGroup" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+                            <option>Primary School (Ages 6-10)</option>
+                            <option>Middle School (Ages 11-14)</option>
+                            <option selected>High School (Ages 15-18)</option>
+                            <option>Undergraduate</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="location" class="block text-sm font-medium text-gray-700 mb-1">Location for Context</label>
+                        <input type="text" name="location" id="location" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" placeholder="e.g., Mumbai, Maharashtra">
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <label for="class-subject" class="block text-sm font-medium text-gray-700 mb-1">Class Subject</label>
+                    <input type="text" name="classSubject" id="class-subject" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" placeholder="e.g., Music, History, Physics">
+                </div>
+
+                <div class="mt-6">
+                    <label for="lecture-topic" class="block text-sm font-medium text-gray-700 mb-1">Today's Lecture Topic</label>
+                    <input type="text" name="lectureTopic" id="lecture-topic" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" placeholder="e.g., The Concept of 'Raga'">
+                </div>
+
+                <div class="mt-6">
+                    <label for="key-concept" class="block text-sm font-medium text-gray-700 mb-1">Key Concept to Emphasize</label>
+                    <input type="text" name="keyConcept" id="key-concept" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" placeholder="e.g., How a raga evokes a specific emotion">
+                </div>
+
+                <div class="mt-6">
+                    <label for="cultural-context" class="block text-sm font-medium text-gray-700 mb-1">Student Cultural Context (Optional)</label>
+                    <textarea id="cultural-context" name="culturalContext" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" placeholder="e.g., Familiar with Bollywood music and local city life"></textarea>
+                </div>
+
+                <div class="mt-8">
+                    <button type="submit" id="generate-button" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Generate Spark Module
+                    </button>
+                </div>
+            </form>
+        </main>
+
+        <div id="loading-state" class="text-center mt-10 p-8 bg-white rounded-lg shadow-md hidden">
+            <div class="spinner"></div>
+            <p class="text-lg font-medium text-slate-700 mt-4">Generating your teaching aid...</p>
+            <p class="text-slate-500">This may take up to 60 seconds.</p>
+        </div>
+
+        <div id="result-display" class="text-center mt-10 p-8 bg-white rounded-lg shadow-md hidden">
+            <h2 class="text-2xl font-bold text-green-600">Success! ✨</h2>
+            <p class="text-slate-600 mt-2">Your Lecture Spark Module is ready.</p>
+            <a href="#" id="result-link" target="_blank" rel="noopener noreferrer" class="mt-6 inline-block w-full py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                Click here to view your Spark Page
+            </a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
